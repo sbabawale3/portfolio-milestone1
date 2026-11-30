@@ -15,7 +15,11 @@
     <header>
         <h1>About &amp; Contact</h1>
         <nav aria-label="Primary">
-            <ul>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-menu" hidden>
+                <span class="nav-toggle-icon" aria-hidden="true"></span>
+                Menu
+            </button>
+            <ul id="primary-menu">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="projects.html">Projects</a></li>
                 <li><a href="about.html" class="active" aria-current="page">About &amp; Contact</a></li>
@@ -49,6 +53,14 @@
                     <li><strong>GitHub:</strong> <a href="https://github.com/sbabawale3" target="_blank" rel="noopener noreferrer">github.com/sbabawale3 (opens in a new tab)</a></li>
                     <li><strong>Email:</strong> contact@example.com</li>
                 </ul>
+            </div>
+        </section>
+
+        <section id="github-profile" aria-labelledby="github-heading">
+            <h2 id="github-heading">My GitHub Profile</h2>
+            <p>This card loads live data from the public GitHub API.</p>
+            <div class="card github-card" id="github-card" aria-live="polite" aria-busy="true">
+                <p class="github-loading">Loading GitHub profile&hellip;</p>
             </div>
         </section>
 

@@ -15,7 +15,11 @@
     <header>
         <h1>My Work &amp; Projects</h1>
         <nav aria-label="Primary">
-            <ul>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-menu" hidden>
+                <span class="nav-toggle-icon" aria-hidden="true"></span>
+                Menu
+            </button>
+            <ul id="primary-menu">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="projects.html" class="active" aria-current="page">Projects</a></li>
                 <li><a href="about.html">About &amp; Contact</a></li>
@@ -28,8 +32,19 @@
             <h2>Selected Development Projects</h2>
             <p>Here is a showcase of web development projects highlighting semantic structure, styling, and interactive features.</p>
 
+            <div class="project-filter" id="project-filter" hidden>
+                <p id="filter-label" class="filter-label">Filter projects by status:</p>
+                <div class="filter-buttons" role="group" aria-labelledby="filter-label">
+                    <button type="button" class="filter-button" data-filter="all" aria-pressed="true">All</button>
+                    <button type="button" class="filter-button" data-filter="in-progress" aria-pressed="false">In Progress</button>
+                    <button type="button" class="filter-button" data-filter="planned" aria-pressed="false">Planned</button>
+                    <button type="button" class="filter-button" data-filter="concept" aria-pressed="false">Concept</button>
+                </div>
+                <p id="filter-status" class="filter-status" role="status">Showing all 3 projects.</p>
+            </div>
+
             <div class="grid-container project-card-group">
-                <article class="card">
+                <article class="card" data-status="in-progress">
                     <h3>Personal Portfolio Site</h3>
                     <p>Multi-page personal website built with semantic HTML5 and deployed via GitHub Pages.</p>
                     <ul class="skills-list">
@@ -38,7 +53,7 @@
                     </ul>
                 </article>
 
-                <article class="card">
+                <article class="card" data-status="planned">
                     <h3>Interactive Web App</h3>
                     <p>Frontend web application focusing on user interactions, clean interfaces, and responsive layout structures.</p>
                     <ul class="skills-list">
@@ -47,7 +62,7 @@
                     </ul>
                 </article>
 
-                <article class="card">
+                <article class="card" data-status="concept">
                     <h3>E-Commerce Interface</h3>
                     <p>Responsive storefront interface prototype designed with accessible UI card layouts.</p>
                     <ul class="skills-list">
@@ -63,5 +78,6 @@
         <p>&copy; 2026 Adeoluwa Babawale. All rights reserved.</p>
     </footer>
 
+    <script src="script.js"></script>
 </body>
 </html>

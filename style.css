@@ -447,3 +447,143 @@ footer p {
         padding: var(--space-48);
     }
 }
+
+/* ==========================================================================
+   MILESTONE 4: JAVASCRIPT FEATURES
+   ========================================================================== */
+
+/* Mobile navigation toggle */
+.nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+    background-color: transparent;
+    color: white;
+    border: 2px solid white;
+    border-radius: 4px;
+    padding: var(--space-8) var(--space-16);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.nav-toggle[hidden] {
+    display: none;
+}
+
+.nav-toggle:hover {
+    background-color: var(--accent-blue);
+}
+
+.nav-toggle-icon,
+.nav-toggle-icon::before,
+.nav-toggle-icon::after {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background-color: white;
+    position: relative;
+}
+
+.nav-toggle-icon::before,
+.nav-toggle-icon::after {
+    content: "";
+    position: absolute;
+    left: 0;
+}
+
+.nav-toggle-icon::before { top: -6px; }
+.nav-toggle-icon::after { top: 6px; }
+
+header nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-16);
+}
+
+/* Small screens: links are hidden until the Menu button opens them */
+@media (max-width: 767px) {
+    header.nav-ready nav ul {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-8);
+    }
+
+    header.nav-ready nav ul.is-open {
+        display: flex;
+    }
+}
+
+/* Larger screens: always show the links, hide the Menu button */
+@media (min-width: 768px) {
+    .nav-toggle,
+    .nav-toggle:not([hidden]) {
+        display: none;
+    }
+}
+
+/* Project filter */
+.project-filter {
+    margin-bottom: var(--space-24);
+}
+
+.filter-label {
+    font-weight: 600;
+    color: var(--primary-navy);
+    margin-bottom: var(--space-8);
+}
+
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+}
+
+.filter-button {
+    background-color: var(--card-white);
+    color: var(--accent-blue-dark);
+    border: 2px solid var(--accent-blue);
+    border-radius: 4px;
+    padding: var(--space-8) var(--space-16);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.filter-button:hover {
+    background-color: var(--bg-light);
+}
+
+.filter-button[aria-pressed="true"] {
+    background-color: var(--accent-blue);
+    color: white;
+}
+
+.filter-status {
+    margin-top: var(--space-8);
+    margin-bottom: 0;
+}
+
+.card[hidden] {
+    display: none;
+}
+
+/* GitHub profile card */
+.github-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-24);
+}
+
+.github-avatar {
+    border-radius: 50%;
+    border: 2px solid var(--border-subtle);
+}
+
+.github-error {
+    color: var(--error-text);
+    margin-bottom: 0;
+}
